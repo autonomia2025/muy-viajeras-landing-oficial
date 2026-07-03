@@ -94,4 +94,6 @@ Replicar fielmente este layout como target exacto:
 
 ## Estado actual
 
-Fase 1 completada — schema de base de datos definido en migraciones locales, pendiente de aplicar a un proyecto Supabase real. Próxima fase: Home público (pixel-perfect según referencia documentada).
+Proyecto Supabase real: `muy-viajeras` (`liasjkgjmqlvydlgihfc`) en región `sa-east-1` (South America - São Paulo).
+
+Fase 1 completada y aplicada a proyecto Supabase real. Próxima fase: Home público (pixel-perfect según referencia documentada).
