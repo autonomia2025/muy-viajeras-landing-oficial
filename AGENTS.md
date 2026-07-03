@@ -1,0 +1,68 @@
+# Muy Viajeras - Contexto del proyecto
+
+## Descripción del negocio y objetivo
+
+Muy Viajeras es un e-commerce chileno de accesorios de viaje: maletas, organizadores de equipaje, neceseres, botellas, portapasaportes y productos relacionados. El objetivo es construir un storefront público para ventas en Chile y un panel administrativo tipo Shopify, autogestionable, con productos simples y productos con variantes de color/tamaño.
+
+## Stack técnico
+
+- Next.js 14+ con App Router, TypeScript y Tailwind CSS.
+- React 19.
+- Supabase para base de datos y autenticación.
+- `@supabase/supabase-js` y `@supabase/ssr`.
+- Supabase Auth para proteger el panel administrativo.
+- MercadoPago como pasarela de pago.
+- Vercel para deploy.
+
+## Design tokens
+
+Colores de marca:
+
+- `--pink-mist: #F7DAE7` - fondos suaves, backgrounds.
+- `--bubblegum: #E2B4C1` - acentos secundarios, hover states.
+- `--cherry-soda: #D38C9D` - botones, elementos de acción.
+- `--ruby-petals: #A55166` - texto de énfasis, botones primarios oscuros.
+- `--lavanda: #B8A9E8` - complementario para acentos tipo "Chile" en headlines.
+- `--cream: #FAF6F2` - neutro cálido para fondos alternos.
+- `--ink: #2E2530` - texto principal, casi negro con tinte morado, NO negro puro.
+
+Tipografía:
+
+- `font-script`: Playfair Display italic, para titulares hero y marca.
+- `font-display`: Fraunces bold, para palabras de énfasis.
+- `font-sans`: Poppins, para navegación, body y UI.
+
+## Estructura de carpetas
+
+- `app/(storefront)/` - páginas públicas del e-commerce.
+- `app/(admin)/` - panel administrativo.
+- `app/api/` - route handlers, webhooks MercadoPago y endpoints internos.
+- `components/ui/` - componentes base reutilizables: botones, inputs, cards.
+- `components/storefront/` - componentes específicos del sitio público.
+- `components/admin/` - componentes específicos del panel administrativo.
+- `lib/supabase/` - clientes Supabase para browser y server components.
+- `lib/utils/` - utilidades compartidas.
+- `types/` - tipos TypeScript del dominio.
+
+## Convenciones
+
+El panel admin vive en `app/(admin)` y debe quedar protegido por Supabase Auth con rol `admin`. Las rutas públicas viven en `app/(storefront)`. No conectar credenciales reales en el repositorio; usar `.env.local` localmente y `.env.local.example` como referencia.
+
+## REFERENCIA VISUAL OBLIGATORIA para el Home (Fase 2, aún no construida)
+
+Replicar fielmente este layout como target exacto:
+
+* Header: logo circular con ilustración de avión+corazón+maleta, "Muy Viajeras" en script rosa sobre "CHILE" en mayúsculas rosa debajo; nav (Inicio, Catálogo, Promociones, Organizadores, Accesorios, Más), iconos de búsqueda/cuenta/carrito a la derecha
+* Hero: foto de fondo de pueblo costero chileno con montañas nevadas, cielo atardecer rosa/lila, palmera a la derecha
+* Sello postal decorativo arriba a la izquierda: "VIAJAR ES VIVIR" con ícono de avión, estilo timbre circular
+* Silueta del mapa de Chile en rosa translúcido como elemento decorativo detrás del texto
+* Texto hero: "Muy Viajeras?" en script rosa grande + "Chile" en serif bold lila/lavanda aún más grande debajo
+* Líneas punteadas decorativas simulando rutas de vuelo, con iconitos de avión
+* Subtítulo: "Accesorios de viaje que te acompañan a cualquier aventura ♥"
+* Botón CTA: píldora rosa sólida "Browse all latest products" con flecha
+* A la derecha, señaléticas de madera apuntando en diagonal con textos: Aventuras, Recuerdos, Destino, Libertad — cada una con ícono de corazón
+* Fila inferior de fotografía de producto real superpuesta al hero: maleta rosa, packing cubes lila y crema, portapasaportes, botella rosa con stickers, peluche de viaje rosa
+
+## Estado actual
+
+Fase 0 completada — setup base + deploy inicial en Vercel. Próxima fase: schema de base de datos en Supabase (productos con variantes mixtas, categorías, pedidos, integración MercadoPago)
