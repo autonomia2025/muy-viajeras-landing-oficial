@@ -48,6 +48,35 @@ Tipografía:
 
 El panel admin vive en `app/(admin)` y debe quedar protegido por Supabase Auth con rol `admin`. Las rutas públicas viven en `app/(storefront)`. No conectar credenciales reales en el repositorio; usar `.env.local` localmente y `.env.local.example` como referencia.
 
+## Schema de base de datos
+
+Tablas:
+
+- `profiles` - perfil extendido de `auth.users`, datos de contacto y rol `customer`/`admin`.
+- `categories` - categorías y subcategorías del catálogo público.
+- `collections` - agrupaciones editoriales/comerciales como Promociones o Destacados.
+- `products` - productos base, simples o con variantes, con precios, stock simple y SEO.
+- `collection_products` - tabla puente entre colecciones y productos.
+- `product_images` - imágenes del producto con orden visual y marca de principal.
+- `product_variants` - variantes por atributos JSONB como color o tamaño, con precio y stock propios.
+- `addresses` - direcciones guardadas por cliente para despacho.
+- `coupons` - cupones activos o programados para checkout.
+- `orders` - pedidos con snapshot de dirección, estados de pago/envío y datos MercadoPago.
+- `order_items` - líneas de pedido con snapshot de producto, variante, precio y cantidad.
+- `payment_events` - log de webhooks de MercadoPago para auditoría.
+
+RLS resumido:
+
+- RLS está habilitado en todas las tablas públicas.
+- `categories`, `collections`, `collection_products` y `product_images` permiten `SELECT` público; escritura solo admin.
+- `products` permite `SELECT` público solo si `status = 'active'`; admin ve y administra todo.
+- `product_variants` permite `SELECT` público solo si el producto padre está activo; admin administra todo.
+- `profiles` permite a cada usuario ver/actualizar su propia fila; admin puede ver todas. Un usuario no puede cambiar su propio rol por updates públicos.
+- `addresses` permite CRUD al propietario y `SELECT` global a admin.
+- `coupons` permite `SELECT` público de cupones activos; admin administra todo.
+- `orders` y `order_items` permiten a clientes ver solo sus pedidos; no hay inserts públicos de checkout. Admin administra todo.
+- `payment_events` no tiene acceso público; service role lo usa en webhooks y admin solo puede consultar.
+
 ## REFERENCIA VISUAL OBLIGATORIA para el Home (Fase 2, aún no construida)
 
 Replicar fielmente este layout como target exacto:
@@ -65,4 +94,4 @@ Replicar fielmente este layout como target exacto:
 
 ## Estado actual
 
-Fase 0 completada — setup base + deploy inicial en Vercel. Próxima fase: schema de base de datos en Supabase (productos con variantes mixtas, categorías, pedidos, integración MercadoPago)
+Fase 1 completada — schema de base de datos definido en migraciones locales, pendiente de aplicar a un proyecto Supabase real. Próxima fase: Home público (pixel-perfect según referencia documentada).
