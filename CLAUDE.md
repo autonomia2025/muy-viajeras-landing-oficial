@@ -48,6 +48,33 @@ Tipografía:
 
 El panel admin vive en `app/(admin)` y debe quedar protegido por Supabase Auth con rol `admin`. Las rutas públicas viven en `app/(storefront)`. No conectar credenciales reales en el repositorio; usar `.env.local` localmente y `.env.local.example` como referencia.
 
+## Panel admin
+
+Rutas:
+
+- `/admin/login` - login privado con Supabase Auth; valida email/password y luego `profiles.role = 'admin'`.
+- `/admin` - dashboard protegido con métricas reales de Supabase.
+- `/admin/productos`, `/admin/categorias`, `/admin/pedidos`, `/admin/clientes`, `/admin/cupones`, `/admin/configuracion` - secciones placeholder dentro del shell, listas para CRUD posterior.
+
+Protección:
+
+- `middleware.ts` protege todo `/admin/*` excepto `/admin/login`.
+- Si no hay sesión, redirige a `/admin/login`.
+- Si la sesión existe pero `profiles.role != 'admin'`, redirige al storefront con `?error=unauthorized`.
+- Las políticas RLS siguen siendo la seguridad real de datos; el middleware solo mejora UX y corta navegación.
+
+Crear usuario admin manualmente:
+
+1. Crear el usuario en Supabase Auth Dashboard.
+2. Confirmar que exista su fila en `public.profiles`.
+3. Ejecutar:
+
+```sql
+update public.profiles
+set role = 'admin'
+where id = '<USER_ID_DE_AUTH>';
+```
+
 ## Schema de base de datos
 
 Tablas:
@@ -96,4 +123,4 @@ Replicar fielmente este layout como target exacto:
 
 Proyecto Supabase real: `muy-viajeras` (`liasjkgjmqlvydlgihfc`) en región `sa-east-1` (South America - São Paulo).
 
-Ficha de producto completa (plantilla base con soporte para productos simples y con variantes, galería, relacionados, SEO/JSON-LD). Carrito pendiente de lógica real (fase de checkout). Próxima fase: panel administrativo (auth + dashboard shell).
+Auth + shell del dashboard completos y validados (middleware + RLS). Próxima fase: CRUD de productos y categorías desde el panel.
