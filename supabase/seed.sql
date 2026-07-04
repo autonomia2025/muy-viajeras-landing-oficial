@@ -4,11 +4,22 @@ values
   ('organizadores', 'Organizadores', 'Packing cubes y bolsas para ordenar la maleta.', 20),
   ('neceseres-y-accesorios', 'Neceseres y Accesorios', 'Neceseres, estuches y accesorios pequeños de viaje.', 30),
   ('botellas-y-termos', 'Botellas y Termos', 'Botellas reutilizables y termos para llevar en ruta.', 40),
-  ('pasaportes-y-documentos', 'Pasaportes y Documentos', 'Portapasaportes, porta documentos y etiquetas de equipaje.', 50);
+  ('pasaportes-y-documentos', 'Pasaportes y Documentos', 'Portapasaportes, porta documentos y etiquetas de equipaje.', 50)
+on conflict (slug) do update
+set
+  name = excluded.name,
+  description = excluded.description,
+  display_order = excluded.display_order,
+  is_active = true;
 
 insert into public.collections (slug, name, description)
 values
-  ('promociones', 'Promociones', 'Ofertas especiales y packs destacados de temporada.');
+  ('promociones', 'Promociones', 'Ofertas especiales y packs destacados de temporada.')
+on conflict (slug) do update
+set
+  name = excluded.name,
+  description = excluded.description,
+  is_active = true;
 
 insert into public.products (
   slug,
@@ -90,7 +101,32 @@ values
     false,
     'Portapasaporte Patagonia',
     'Portapasaporte con variantes de color para documentos de viaje.'
-  );
+  )
+on conflict (slug) do update
+set
+  name = excluded.name,
+  description = excluded.description,
+  category_id = excluded.category_id,
+  status = excluded.status,
+  has_variants = excluded.has_variants,
+  base_price = excluded.base_price,
+  compare_at_price = excluded.compare_at_price,
+  sku = excluded.sku,
+  stock_quantity = excluded.stock_quantity,
+  weight_kg = excluded.weight_kg,
+  featured = excluded.featured,
+  meta_title = excluded.meta_title,
+  meta_description = excluded.meta_description;
+
+delete from public.product_variants
+where sku in (
+  'MV-PC-VALPO-LILA',
+  'MV-PC-VALPO-CREMA',
+  'MV-PC-VALPO-ROSA',
+  'MV-PC-VALPO-VERDE',
+  'MV-PP-PAT-ROSA',
+  'MV-PP-PAT-LAVANDA'
+);
 
 insert into public.product_variants (
   product_id,
@@ -130,6 +166,15 @@ values
     'https://example.com/images/packing-cubes-rosa.jpg'
   ),
   (
+    (select id from public.products where slug = 'set-packing-cubes-valparaiso'),
+    'MV-PC-VALPO-VERDE',
+    '{"color":"Verde"}'::jsonb,
+    24990,
+    null,
+    0,
+    'https://example.com/images/packing-cubes-verde.jpg'
+  ),
+  (
     (select id from public.products where slug = 'portapasaporte-patagonia'),
     'MV-PP-PAT-ROSA',
     '{"color":"Rosa"}'::jsonb,
@@ -147,6 +192,14 @@ values
     32,
     'https://example.com/images/portapasaporte-lavanda.jpg'
   );
+
+delete from public.product_images
+where url in (
+  'https://example.com/images/maleta-cabina-rosa-atacama.jpg',
+  'https://example.com/images/set-packing-cubes-valparaiso.jpg',
+  'https://example.com/images/botella-termica-santiago.jpg',
+  'https://example.com/images/portapasaporte-patagonia.jpg'
+);
 
 insert into public.product_images (product_id, url, alt_text, display_order, is_primary)
 values
@@ -188,4 +241,5 @@ values
   (
     (select id from public.collections where slug = 'promociones'),
     (select id from public.products where slug = 'portapasaporte-patagonia')
-  );
+  )
+on conflict do nothing;

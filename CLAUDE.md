@@ -96,4 +96,4 @@ Replicar fielmente este layout como target exacto:
 
 Proyecto Supabase real: `muy-viajeras` (`liasjkgjmqlvydlgihfc`) en región `sa-east-1` (South America - São Paulo).
 
-Catálogo completo con filtros (categoría, promociones, orden, búsqueda, paginación) conectado a Supabase. Próxima fase: ficha de producto (plantilla base para carga de contenido desde admin).
+Ficha de producto completa (plantilla base con soporte para productos simples y con variantes, galería, relacionados, SEO/JSON-LD). Carrito pendiente de lógica real (fase de checkout). Próxima fase: panel administrativo (auth + dashboard shell).
