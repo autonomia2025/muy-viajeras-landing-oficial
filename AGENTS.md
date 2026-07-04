@@ -96,4 +96,4 @@ Replicar fielmente este layout como target exacto:
 
 Proyecto Supabase real: `muy-viajeras` (`liasjkgjmqlvydlgihfc`) en región `sa-east-1` (South America - São Paulo).
 
-Header + Hero del Home completados (pixel-perfect, con 3 placeholders pendientes de assets reales: logo ilustrado, foto de fondo hero, fotografía de producto de franja inferior). Próximo: resto de secciones del Home (categorías, destacados, newsletter, footer).
+Home completo (Header, Hero, CategoryGrid, PromoBanner, FeaturedProducts, Newsletter, Footer) conectado a datos reales de Supabase. Pendiente: fotografía real de marca en varios placeholders (ver TODOs en el código). Próxima fase: catálogo completo + ficha de producto (plantilla base).

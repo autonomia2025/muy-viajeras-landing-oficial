@@ -110,12 +110,12 @@ function buildNavigation(categories: Category[]) {
 function LogoMark() {
   return (
     <div className="grid place-items-center">
-      <div className="grid size-[70px] place-items-center rounded-full bg-white shadow-[0_10px_25px_rgba(165,81,102,0.18)] ring-1 ring-bubblegum/45">
+      <div className="grid size-12 place-items-center rounded-full bg-white shadow-[0_10px_25px_rgba(165,81,102,0.18)] ring-1 ring-bubblegum/45 sm:size-[70px]">
         {/* TODO: reemplazar con ilustración final del logo */}
         <svg
           aria-hidden="true"
           viewBox="0 0 80 80"
-          className="size-14"
+          className="size-10 sm:size-14"
           fill="none"
         >
           <circle cx="40" cy="40" r="31" fill="#F7DAE7" />
@@ -145,10 +145,10 @@ function LogoMark() {
           />
         </svg>
       </div>
-      <span className="mt-1 block font-script text-[1.7rem] italic leading-none text-cherry-soda">
+      <span className="mt-1 block font-script text-xl italic leading-none text-cherry-soda sm:text-[1.7rem]">
         Muy Viajeras
       </span>
-      <span className="block text-[0.62rem] font-bold uppercase tracking-[0.35em] text-ruby-petals">
+      <span className="block text-[0.5rem] font-bold uppercase tracking-[0.35em] text-ruby-petals sm:text-[0.62rem]">
         Chile
       </span>
     </div>
@@ -164,7 +164,7 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/55 bg-pink-mist/80 shadow-[0_8px_24px_rgba(46,37,48,0.08)] backdrop-blur-xl">
-      <div className="relative mx-auto flex h-24 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-28 lg:px-8">
+      <div className="relative mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:h-24 sm:px-6 lg:h-28 lg:px-8">
         <Link
           href="/"
           className="shrink-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ruby-petals"
